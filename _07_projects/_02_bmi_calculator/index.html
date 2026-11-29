@@ -5,7 +5,45 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
+<style>
+.btn{
+    margin-top: 12px;
+    padding: 10px;
+}
+</style>
 <body>
-    
+    <form>
+        
+        <label>Height</label>
+        <input type="text" class="height" placeholder="Enter the height">
+
+        <br>
+        <label>Weight</label>
+        <input type="text" class="weight" placeholder="Enter the Weight">
+        <br>
+        <div class="result"></div>
+
+        <button class="btn">calculate</button>
+
+    </form>
 </body>
+<script>
+const form = document.querySelector('form');
+const result = document.querySelector('.result');
+form.addEventListener('submit',function(e){
+    e.preventDefault();
+    const height = parseInt(document.querySelector('.height').value);
+    const weight = parseInt(document.querySelector('.weight').value);
+
+    if(height=='' || isNaN(height)){
+        result.innerHTML = '<p>height must provide</p>';
+    }else if(weight=='' || isNaN(weight)){
+        result.innerHTML = '<p>Weight must be provide</p>';
+    }
+    else{
+        const bmi = (weight / ((height * height) / 10000)).toFixed(2);
+        result.innerHTML = `<span>BMI IS ${bmi}</span>`;
+    }
+})
+</script>
 </html>
