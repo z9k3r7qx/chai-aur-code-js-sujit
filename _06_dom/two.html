@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- in parent and all days
+        1. acess its children and parent
+        2. access its all children innertext
+        3. change the color or that any one
+        4. acceess first and last element from that parent
+        5. from that day access its parent and nextsibiling -->
+
+
+    <div class="parent">
+        <div class="day">Monday</div>
+        <div class="day">Tuesday</div>
+        <div class="day">Wednesday</div>
+        <div class="day">Thursday</div>
+    </div>
+</body>
+<script>
+    const parent = document.querySelector('.parent');
+    console.log(parent);
+
+    console.log(parent.children); 
+    // or use queryselector all on class day
+    console.log(parent.firstElementChild);
+    console.log(parent.lastElementChild);
+
+    const childrens = document.querySelectorAll('.day');
+    console.log(childrens);
+    for(let i=0;i<childrens.length;i++){
+        console.log(childrens[i].textContent);
+    }
+    childrens[3].style.color = 'green';
+
+   const firstDay = document.querySelector('.day');
+   firstDay.style.color = 'orange';
+   console.log(firstDay.parentElement);
+   console.log(firstDay.nextElementSibling);
+</script>
+</html>
