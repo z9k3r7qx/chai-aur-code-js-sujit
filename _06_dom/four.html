@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- 1. create a list one via item via body and 
+         2. other two via script function call
+         3. edit their element 
+         4. remove the element-->
+        <div class="main">
+            <li>Monday</li>
+        </div>
+</body>
+<script>
+createList("Tuesday");
+createList("Wednesday")
+
+function createList(day){
+    const li = document.createElement('li');
+    li.textContent = day;
+    document.querySelector('.main').appendChild(li);
+}
+
+editList("newList");
+
+function editList(name){
+    const li = document.querySelector('.main li:nth-child(2)');
+    li.textContent = name;
+}
+
+removeList(2); // pass the value over here
+function removeList(index){
+    const li = document.querySelector(`.main li:nth-child(${index})`);
+    li.remove();
+}
+</script>
+</html>
