@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .btn{
+        border: 2px solid black;
+        padding: 12px;
+    }
+</style>
+<body>
+        <button class="btn" id="red">Red</button>
+        <button  class="btn" id="grey">Grey</button>
+        <button  class="btn" id="yellow">Yellow</button>
+        <button  class="btn" id="green">Green</button>
+</body>
+
+<script>
+const btns = document.querySelectorAll('.btn');
+const body = document.querySelector('body');
+for(const btn of btns){
+    btn.addEventListener('click',function(e){
+        console.log(e);
+        if(e.target.id == 'red'){
+            body.style.backgroundColor='red';
+        }
+        if(e.target.id =='grey'){
+            body.style.backgroundColor='grey';
+        }
+        if(e.target.id =='yellow'){
+            body.style.backgroundColor='yellow';
+        }
+
+        if(e.target.id =='green'){
+            body.style.backgroundColor='green';
+        }
+    })
+}
+</script>
+</html>
