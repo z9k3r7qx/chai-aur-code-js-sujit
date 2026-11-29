@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .result{
+        border: 2px solid orange;
+        background-color: orange;
+        border-radius: 8px;
+        height: 14px;
+        width: 5%;
+        color: white;
+        padding: 12px;
+    }
+</style>
+<body>
+    
+    <div class="main">
+        <label>Your local time </label>
+        <div class="result"></div>
+    </div>
+</body>
+
+<script>
+    const result = document.querySelector('.result');
+
+    setInterval(function(){
+        const date = new Date();
+        result.textContent = date.toLocaleTimeString();
+    },1000);
+
+</script>
+</html>
