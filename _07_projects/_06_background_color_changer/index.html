@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="main">
+      <button class="start">start</button>
+      <button class="stop">stop</button>
+    </div>
+  </body>
+  <script>
+    const start = document.querySelector('.start');
+    const stop = document.querySelector('.stop');
+
+    let intervalId;
+
+    function startcoloring() {
+      const hex = "0123456789ABCDEF";
+      let color = "#";
+      for (let i = 0; i < 6; i++) {
+        color += hex[Math.floor(Math.random() * 16)];
+      }
+      document.body.style.backgroundColor = color;
+    }
+    start.addEventListener("click", function (e) {
+      if (!intervalId) { // runs only when it is undefined or null
+        intervalId = setInterval(startcoloring, 1000);
+        console.log(intervalId);
+      }
+    });
+
+    stop.addEventListener("click", function (e) {
+      clearInterval(intervalId); //clears out interval process basically stops the interval funciton running to stop 
+      console.log(intervalId);
+      intervalId = null; // set to null so again we can start this 
+    });
+  </script>
+</html>
